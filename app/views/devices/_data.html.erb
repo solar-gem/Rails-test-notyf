@@ -1,0 +1,19 @@
+<div id="device_<%= device.id %>_data">
+  <div class="card mb-3">
+    <div class="card-header"><h3 class="card-title">Последние задачи</h3></div>
+    <table class="table card-table">
+      <% device.device_tasks.order(id: :desc).limit(10).each do |t| %>
+        <tr><td>№<%= t.id %></td><td><%= DeviceTask::TYPES[t.task_type] %></td><td><%= t.status %></td><td><%= t.device_task_result&.error %></td></tr>
+      <% end %>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3 class="card-title">SIP-абоненты</h3></div>
+    <table class="table card-table">
+      <thead><tr><th>Линия</th><th>Номер</th><th>Состояние</th></tr></thead>
+      <% device.device_ports.order(Arel.sql("CAST(lineid AS INTEGER)")).each do |p| %>
+        <tr><td><%= p.lineid %></td><td><%= p.number %></td><td><%= p.extra %></td></tr>
+      <% end %>
+    </table>
+  </div>
+</div>

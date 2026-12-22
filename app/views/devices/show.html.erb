@@ -1,0 +1,6 @@
+<div class="d-flex justify-content-between mb-3">
+  <h2><%= @device.name %> <span class="badge bg-blue-lt"><%= @device.device_type.name %></span></h2>
+  <%= button_to DeviceTask::TYPES["scan_sip_subscribers"], device_tasks_path(@device),
+        params: { task_type: "scan_sip_subscribers" }, class: "btn btn-primary" %>
+</div>
+<%= render "devices/data", device: @device %>

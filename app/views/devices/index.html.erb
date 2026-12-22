@@ -1,0 +1,11 @@
+<div class="card">
+  <div class="card-header"><h2 class="card-title">Устройства</h2></div>
+  <div class="table-responsive"><table class="table table-vcenter card-table">
+    <thead><tr><th>Имя</th><th>Тип</th><th>Модель</th></tr></thead>
+    <tbody>
+      <% @devices.each do |d| %>
+        <tr><td><%= link_to d.name, d %></td><td><%= d.device_type.name %></td><td><%= d.profile %></td></tr>
+      <% end %>
+    </tbody>
+  </table></div>
+</div>

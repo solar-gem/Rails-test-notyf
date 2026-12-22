@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Задачи на оборудовании</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3.10.0/notyf.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js" defer></script>
+  <%= javascript_importmap_tags %>
+</head>
+<body>
+  <div class="page">
+    <%= render "shared/menu" if authenticated? %>
+    <div class="page-wrapper"><div class="page-body"><div class="container-xl">
+      <%= yield %>
+    </div></div></div>
+  </div>
+  <%= turbo_stream_from Current.user if authenticated? %>
+  <div id="toasts">
+    <% flash.each do |key, message| %>
+      <%= render "shared/toast", type: (key.to_s == "alert" ? "error" : "success"), message: %>
+    <% end %>
+  </div>
+</body>
+</html>

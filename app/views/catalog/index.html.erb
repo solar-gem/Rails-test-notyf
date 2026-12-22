@@ -1,0 +1,9 @@
+<div class="card">
+  <div class="card-header"><h2 class="card-title"><%= @title %></h2></div>
+  <div class="table-responsive"><table class="table card-table">
+    <thead><tr><% @columns.each do |c| %><th><%= @model.human_attribute_name(c) %></th><% end %></tr></thead>
+    <% @records.each do |r| %>
+      <tr><% @columns.each do |c| %><td><%= r[c] %></td><% end %></tr>
+    <% end %>
+  </table></div>
+</div>

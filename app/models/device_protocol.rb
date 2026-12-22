@@ -1,0 +1,2 @@
+class DeviceProtocol < ApplicationRecord
+end
